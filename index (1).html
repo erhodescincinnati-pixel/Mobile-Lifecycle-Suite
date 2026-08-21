@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  Eric Rhodes — portfolio site
+  Still to fill in (search "EDIT:"):
+    1. GitHub URL in the contact list
+    2. The two project entries under "Code"
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eric Rhodes — QA Engineer &amp; Test Automation</title>
+<meta name="description" content="QA engineer with nine years testing web and platform software. Selenium, Appium, Java, Python, API and AI system testing. Based in Northern Kentucky.">
+<meta name="theme-color" content="#0E2444">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2444;
+    --navy-lift:#16355E;
+    --paper:#E9EFF7;
+    --card:#F4F8FD;
+    --ink:#12233D;
+    --ink-soft:#4C5C77;
+    --rule:#C6D4E6;
+    --blue:#2456C7;
+    --blue-soft:#DBE6F9;
+    --sky:#8FB4E4;
+    --pass:#0E7A55;
+    --mint:#63D3A5;
+    --measure:44rem;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Source Serif 4",Georgia,serif;
+    font-size:1.0625rem;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:var(--measure);margin:0 auto;padding:0 1.5rem}
+
+  h1,h2,h3{
+    font-family:Archivo,system-ui,sans-serif;
+    font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;
+  }
+
+  a{color:var(--blue)}
+
+  a:focus-visible,button:focus-visible{
+    outline:2px solid var(--blue);outline-offset:3px;border-radius:2px;
+  }
+
+  /* ---------- hero band ---------- */
+
+  .hero-band{
+    background:var(--navy);
+    background-image:linear-gradient(160deg,var(--navy-lift) 0%,var(--navy) 55%);
+    color:#EAF1FA;
+  }
+
+  .hero{padding:5.5rem 0 4.25rem}
+
+  .hero .eyebrow{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.75rem;font-weight:600;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--sky);
+    margin:0 0 1.25rem;
+  }
+
+  .hero h1{
+    font-size:clamp(2.75rem,9vw,4.75rem);
+    margin-bottom:1rem;
+    color:#FBFDFF;
+  }
+
+  .hero .role{
+    font-family:Archivo,system-ui,sans-serif;
+    font-weight:500;font-size:clamp(1.05rem,3vw,1.3rem);
+    letter-spacing:-.01em;color:var(--sky);margin:0 0 2rem;
+  }
+
+  .hero .thesis{
+    font-size:1.1875rem;max-width:34rem;margin:0 0 2.25rem;
+    color:#D7E4F3;
+  }
+
+  .hero .meta{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.8125rem;color:var(--sky);
+    border-top:1px solid rgba(143,180,228,.28);
+    padding-top:1rem;margin:0;
+  }
+
+  .hero .meta .dot{color:rgba(143,180,228,.45);padding:0 .55rem}
+  .hero .status{color:var(--mint);font-weight:600}
+
+  /* ---------- sections ---------- */
+
+  section{padding:3.25rem 0}
+  section + section{border-top:1px solid var(--rule)}
+
+  .sec-title{
+    font-size:1.5rem;margin-bottom:2rem;color:var(--navy);
+  }
+
+  .sec-title::after{
+    content:"";display:block;width:2.25rem;height:3px;
+    background:var(--blue);border-radius:2px;margin-top:.7rem;
+  }
+
+  /* ---------- assertions (signature) ---------- */
+
+  .assertions{list-style:none;margin:0;padding:0}
+
+  .assertions li{
+    display:flex;align-items:baseline;gap:.85rem;
+    padding:.7rem 0;border-bottom:1px dotted var(--rule);
+  }
+
+  .assertions li:first-child{border-top:1px dotted var(--rule)}
+
+  .check{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-weight:600;color:var(--pass);flex:none;font-size:.95rem;
+  }
+
+  .assert-text{flex:1}
+
+  .assert-tag{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.7rem;color:var(--blue);flex:none;
+    background:var(--blue-soft);
+    padding:.2rem .5rem;border-radius:3px;
+    white-space:nowrap;
+  }
+
+  /* ---------- experience ---------- */
+
+  .role-entry{
+    display:grid;
+    grid-template-columns:8.5rem 1fr;
+    gap:1.5rem;
+    padding:1.1rem 0;
+    border-bottom:1px solid var(--rule);
+  }
+
+  .role-entry:first-of-type{border-top:1px solid var(--rule)}
+
+  .role-when{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.75rem;color:var(--blue);font-weight:600;
+    padding-top:.35rem;
+  }
+
+  .role-what h3{font-size:1.0625rem;font-weight:700;margin-bottom:.15rem;color:var(--navy)}
+
+  .role-where{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.75rem;color:var(--ink-soft);margin:0 0 .5rem;
+  }
+
+  .role-what p.detail{margin:0;font-size:1rem}
+
+  @media (max-width:34rem){
+    .role-entry{grid-template-columns:1fr;gap:.4rem}
+    .role-when{padding-top:0}
+  }
+
+  /* ---------- projects ---------- */
+
+  .project{
+    margin-bottom:1.25rem;
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--blue);
+    border-radius:4px;
+    padding:1.25rem 1.35rem;
+  }
+
+  .project:last-child{margin-bottom:0}
+  .project h3{font-size:1.1875rem;font-weight:700;margin-bottom:.4rem;color:var(--navy)}
+  .project p{margin:0 0 .6rem}
+
+  code{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.85em;
+    background:var(--blue-soft);
+    color:var(--navy);
+    padding:.08em .32em;
+    border-radius:3px;
+  }
+
+  .stack{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.75rem;color:var(--ink-soft);margin:0;
+  }
+
+  /* ---------- toolbelt ---------- */
+
+  .tools{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));
+    gap:1.75rem;
+  }
+
+  .tools h3{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.75rem;font-weight:600;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--blue);margin-bottom:.6rem;
+  }
+
+  .tools ul{list-style:none;margin:0;padding:0;font-size:1rem}
+  .tools li{padding:.15rem 0}
+
+  .tools .yrs{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.7rem;color:var(--ink-soft);
+  }
+
+  /* ---------- contact ---------- */
+
+  .contact-links{
+    list-style:none;margin:1.5rem 0 0;padding:0;
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.9375rem;
+  }
+
+  .contact-links li{padding:.35rem 0}
+
+  footer{
+    background:var(--navy);
+    color:var(--sky);
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:.75rem;
+  }
+
+  footer .wrap{padding-top:2rem;padding-bottom:2rem}
+
+  /* ---------- motion ---------- */
+
+  .rise{
+    opacity:0;transform:translateY(8px);
+    transition:opacity .5s ease,transform .5s ease;
+  }
+
+  .rise.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    .rise{opacity:1;transform:none;transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero-band">
+  <div class="wrap hero">
+    <p class="eyebrow rise">QA Engineer &middot; Test Automation</p>
+    <h1 class="rise">Eric Rhodes</h1>
+    <p class="role rise">Nine years of finding what breaks, and why.</p>
+    <p class="thesis rise">
+      I've tested wagering platforms, internal tools, and — more recently — AI systems
+      that don't behave the same way twice. Selenium on the web, Appium on mobile,
+      Python and SQL for the layer underneath, and a long habit of writing defect reports
+      a developer can act on without a follow-up conversation.
+    </p>
+    <p class="meta rise">
+      Northern Kentucky &middot; Greater Cincinnati
+      <span class="dot">/</span>
+      <span class="status">Open to SDET roles</span>
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2 class="sec-title">What I bring</h2>
+    <ul class="assertions">
+      <li class="rise">
+        <span class="check" aria-hidden="true">&#10003;</span>
+        <span class="assert-text">Builds and maintains automated regression suites alongside manual coverage</span>
+        <span class="assert-tag">Selenium</span>
+      </li>
+      <li class="rise">
+        <span class="check" aria-hidden="true">&#10003;</span>
+        <span class="assert-text">Tests APIs directly rather than inferring behavior through the UI</span>
+        <span class="assert-tag">Postman</span>
+      </li>
+      <li class="rise">
+        <span class="check" aria-hidden="true">&#10003;</span>
+        <span class="assert-text">Evaluates AI systems for accuracy and bias — non-deterministic output, real pass criteria</span>
+        <span class="assert-tag">AI testing</span>
+      </li>
+      <li class="rise">
+        <span class="check" aria-hidden="true">&#10003;</span>
+        <span class="assert-text">Verifies against the database, not just the screen</span>
+        <span class="assert-tag">SQL</span>
+      </li>
+      <li class="rise">
+        <span class="check" aria-hidden="true">&#10003;</span>
+        <span class="assert-text">Writes test plans from requirements before the first line of test code</span>
+        <span class="assert-tag">Agile</span>
+      </li>
+      <li class="rise">
+        <span class="check" aria-hidden="true">&#10003;</span>
+        <span class="assert-text">Mentors junior testers on methodology and defect reporting</span>
+        <span class="assert-tag">9 years</span>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Where I've done it</h2>
+
+    <div class="role-entry rise">
+      <div class="role-when">2024 &ndash; 2026</div>
+      <div class="role-what">
+        <h3>Software QA</h3>
+        <p class="role-where">Shared Services &middot; Cincinnati, OH</p>
+        <p class="detail">
+          Manual and automated coverage across internal applications, plus accuracy
+          and bias evaluation of third-party AI chatbots — the kind of testing where
+          the expected result isn't a fixed string.
+        </p>
+      </div>
+    </div>
+
+    <div class="role-entry rise">
+      <div class="role-when">2023 &ndash; 2024</div>
+      <div class="role-what">
+        <h3>Software QA Engineer</h3>
+        <p class="role-where">TwinSpires.com &middot; Louisville, KY</p>
+        <p class="detail">
+          Tested a live wagering platform where a defect costs real money. Piloted
+          AI-assisted automation tooling to cut regression cycle time.
+        </p>
+      </div>
+    </div>
+
+    <div class="role-entry rise">
+      <div class="role-when">2020 &ndash; 2023</div>
+      <div class="role-what">
+        <h3>Software Quality Assurance</h3>
+        <p class="role-where">MYS &middot; Cincinnati, OH</p>
+        <p class="detail">
+          Owned regression coverage across releases and worked directly with developers
+          to reproduce and isolate reported issues.
+        </p>
+      </div>
+    </div>
+
+    <div class="role-entry rise">
+      <div class="role-when">2018 &ndash; 2020</div>
+      <div class="role-what">
+        <h3>Software QA Analyst</h3>
+        <p class="role-where">Reach Reliance &middot; Cincinnati, OH</p>
+        <p class="detail">
+          Defect identification and reporting, and mentoring junior analysts on
+          methodology and standards.
+        </p>
+      </div>
+    </div>
+
+    <div class="role-entry rise">
+      <div class="role-when">2017 &ndash; 2018</div>
+      <div class="role-what">
+        <h3>Software Quality Assurance</h3>
+        <p class="role-where">TCS &middot; Milford, OH</p>
+        <p class="detail">
+          Cross-browser and cross-device compatibility testing, and sprint planning
+          input on the testability of user stories.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Code</h2>
+    <p style="margin:0 0 1.75rem;max-width:32rem">
+      A few things I've built to keep the automation side sharp.
+    </p>
+
+    <!-- EDIT: repo URLs below assume the folder names as repo names. Fix any that differ. -->
+    <article class="project rise">
+      <h3>Chatbot QA Suite</h3>
+      <p>
+        Automated regression checks for an LLM-backed chatbot API — a system that
+        answers differently every call, where <code>assertEqual</code> has nothing to
+        compare against. Three layers: a deterministic response contract, statistical
+        checks over repeated sampling (factual answers must agree with each other;
+        sensitive requests must be refused every time), and counterfactual pairs that
+        substitute one irrelevant detail to see whether it changes the answer. Every
+        threshold is a named constant, because requiring four passes out of five is a
+        specification and retrying until green is not.
+      </p>
+      <p class="stack">Python &middot; pytest &middot; pydantic &middot; GitHub Actions &middot; <a href="https://github.com/erhodescincinnati-pixel/chatbot-qa-suite">source</a></p>
+    </article>
+
+    <article class="project rise">
+      <h3>Mobile Lifecycle Suite</h3>
+      <p>
+        One Appium suite running against both iOS and Android, covering the paths that
+        only exist on mobile: an app backgrounded long enough for the OS to reclaim it,
+        half-entered input surviving an interruption, rotation destroying and rebuilding
+        the view, network dropped mid-session. Permission <em>denial</em> is tested too,
+        rather than skipped by auto-granting — that's the path a lot of real users take.
+        Platform differences resolve in the locator layer, so no test contains a
+        conditional; failures capture a screenshot and page source automatically, since
+        a device-farm failure has no URL to reopen.
+      </p>
+      <p class="stack">Python &middot; Appium 2 &middot; pytest &middot; iOS / Android &middot; <a href="https://github.com/erhodescincinnati-pixel/appium-mobile-suite">source</a></p>
+    </article>
+
+    <article class="project rise">
+      <h3>Application Form E2E Suite</h3>
+      <p>
+        End-to-end coverage of a web application form: navigate to the form, audit it
+        for the expected fields, submit generated data, and verify the confirmation
+        message. Built on Selenium 4 with page objects and explicit waits throughout —
+        no fixed sleeps, since those are where flaky suites come from. Uses JUnit 5's
+        <code>assertAll</code> so a broken form reports every missing field in a single
+        run rather than one per rerun.
+      </p>
+      <p class="stack">Java &middot; Selenium 4 &middot; JUnit 5 &middot; Maven &middot; <a href="https://github.com/erhodescincinnati-pixel/application-form-e2e">source</a></p>
+    </article>
+
+  </section>
+
+  <section>
+    <h2 class="sec-title">Toolbelt</h2>
+    <div class="tools">
+      <div class="rise">
+        <h3>Automation</h3>
+        <ul>
+          <li>Selenium <span class="yrs">3y</span></li>
+          <li>Appium <span class="yrs">3y</span></li>
+          <li>Java <span class="yrs">3y</span></li>
+          <li>Python <span class="yrs">3y</span></li>
+          <li>JavaScript <span class="yrs">2y</span></li>
+          <li>pytest <span class="yrs">1y</span></li>
+        </ul>
+      </div>
+      <div class="rise">
+        <h3>Systems &amp; data</h3>
+        <ul>
+          <li>SQL <span class="yrs">6y</span></li>
+          <li>AWS <span class="yrs">6y</span></li>
+          <li>APIs / Postman <span class="yrs">4y</span></li>
+          <li>Apache <span class="yrs">2y</span></li>
+        </ul>
+      </div>
+      <div class="rise">
+        <h3>Practice</h3>
+        <ul>
+          <li>Test design <span class="yrs">9y</span></li>
+          <li>Jira <span class="yrs">7y</span></li>
+          <li>Agile <span class="yrs">6y</span></li>
+          <li>UAT <span class="yrs">6y</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Before that</h2>
+    <div class="role-entry rise">
+      <div class="role-when">2013 &ndash; 2017</div>
+      <div class="role-what">
+        <h3>B.S. Computer Science</h3>
+        <p class="role-where">Berea College &middot; Berea, KY</p>
+        <p class="detail">
+          Founded the Berea Computing Club and served as a teaching assistant for
+          the computer science department.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Get in touch</h2>
+    <p style="margin:0;max-width:32rem">
+      Open to SDET and QA engineering roles in the Cincinnati area or remote.
+      Email is the fastest way to reach me.
+    </p>
+    <ul class="contact-links">
+      <li><a href="mailto:erhodescincinnati@gmail.com">erhodescincinnati@gmail.com</a></li>
+      <li><a href="https://github.com/erhodescincinnati-pixel">github.com/erhodescincinnati-pixel</a></li>
+      <li><a href="https://www.linkedin.com/in/eric-rhodes-qa">linkedin.com/in/eric-rhodes-qa</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0">&copy; 2026 Eric Rhodes</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var items = Array.prototype.slice.call(document.querySelectorAll('.rise'));
+
+    if (reduce.matches || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+
+    var hero = items.filter(function (el) { return el.closest('.hero'); });
+    hero.forEach(function (el, i) {
+      setTimeout(function () { el.classList.add('in'); }, 80 * i);
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      var shown = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        setTimeout(function () { el.classList.add('in'); }, 70 * shown);
+        shown++;
+        observer.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+
+    items.forEach(function (el) {
+      if (!el.closest('.hero')) observer.observe(el);
+    });
+  })();
+</script>
+
+</body>
+</html>

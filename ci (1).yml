@@ -1,0 +1,45 @@
+name: mobile tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    # Static checks run on every push. Device tests do not — see the note below.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+
+  android:
+    # Emulators on hosted runners are slow and flaky enough that many teams run
+    # device tests on a cloud device farm instead, triggered on a schedule or
+    # before release rather than on every commit. Left explicit rather than
+    # pretending a full matrix runs on every push.
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: npm install -g appium && appium driver install uiautomator2
+      - run: appium --log-timestamp &
+      - run: pytest --platform android --junitxml=android-results.xml
+        env:
+          ANDROID_DEVICE_NAME: ${{ vars.ANDROID_DEVICE_NAME }}
+          ANDROID_PLATFORM_VERSION: ${{ vars.ANDROID_PLATFORM_VERSION }}
+          ANDROID_APP_PATH: ${{ vars.ANDROID_APP_PATH }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-artifacts
+          path: |
+            android-results.xml
+            artifacts/

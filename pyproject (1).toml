@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "appium-mobile-suite"
+version = "0.1.0"
+description = "Cross-platform mobile test suite covering app lifecycle and interruption paths"
+requires-python = ">=3.11"
+dependencies = [
+    "Appium-Python-Client>=4.0",   # 4.x targets the Appium 2 server
+    "selenium>=4.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2", "pytest-xdist>=3.6", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers --strict-config"
+
+markers = [
+    "smoke: core flows that must pass before anything else runs",
+    "lifecycle: backgrounding, rotation, and network interruption paths",
+    "permissions: OS permission grant and denial paths",
+    "android_only: cannot run on iOS — skipped rather than silently passing",
+]
+
+[tool.ruff]
+line-length = 100
